@@ -1,22 +1,22 @@
 ---
 import { Icon } from 'astro-icon/components'
 
-const { src = '/motschensummer-cutout.png' } = Astro.props
+const { logoImg = '/motschensummer-cutout.png', clippyImg = '/motschensummer-clippy.png' } = Astro.props
 ---
 
 <section class="hero my-12">
   <div class="container">
     <div class="grid grid-cols-1 items-center gap-24 lg:grid-cols-2">
       <div class="flex flex-col items-center gap-8 md:items-start">
-        <h1 class="text-center text-6xl md:text-left lg:text-8xl">
+          <h1 class="text-center text-6xl md:text-left lg:text-8xl" style="line-height: 4rem">
           <slot>
-            <span id="modding-text" class="text-gradient">Modding</span> 
+            <span id="modding-text" class="text-gradient pb-9">Modding</span>
             <p>done with passion</p></slot>
         </h1>
         <div class="flex flex-col gap-3 min-[500px]:flex-row">
           <a class="button has-icon" href="https://github.com/Motschen">
             <Icon name="line-md:github-loop" />
-            Visit my GitHub Profile
+            Motschen on GitHub
           </a>
           <a class="button has-icon color-secondary"
             href="wiki/midnightlib">
@@ -24,9 +24,54 @@ const { src = '/motschensummer-cutout.png' } = Astro.props
             View the Wiki
           </a>
         </div>
+        <div class="flex flex-col gap-3 min-[500px]:flex-row">
+            <a href="https://discord.midnightdust.eu" class="relative group">
+                <Icon name="line-md:discord-twotone" title="Discord" width="2rem" height="2rem" />
+                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mt-2 w-max px-2 py-1
+                           text-sm text-neutral-100 bg-neutral-600 rounded shadow-lg
+                           opacity-0 group-hover:opacity-100 transition-opacity">
+                    Discord
+                </div>
+            </a>
+            <a href="https://www.youtube.com/channel/UCiTYaTpAb7kuLDOR7T5UahQ" class="relative group">
+                <Icon name="line-md:youtube-twotone" title="YouTube" width="2rem" height="2rem" />
+                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mt-2 w-max px-2 py-1
+                           text-sm text-neutral-100 bg-neutral-600 rounded shadow-lg
+                           opacity-0 group-hover:opacity-100 transition-opacity">
+                    YouTube
+                </div>
+            </a>
+            <a href="https://planetearth.social/@motschen" class="relative group">
+                <Icon name="line-md:mastodon-twotone" title="Mastodon" width="2rem" height="2rem" />
+                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mt-2 w-max px-2 py-1
+                           text-sm text-neutral-100 bg-neutral-600 rounded shadow-lg
+                           opacity-0 group-hover:opacity-100 transition-opacity">
+                    Mastodon
+                </div>
+            </a>
+            <a href="https://bsky.app/profile/midnightdust.eu" class="relative group">
+                <Icon name="line-md:bluesky-twotone" title="Bluesky" width="2rem" height="2rem" />
+                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mt-2 w-max px-2 py-1
+                           text-sm text-neutral-100 bg-neutral-600 rounded shadow-lg
+                           opacity-0 group-hover:opacity-100 transition-opacity">
+                    Bluesky
+                </div>
+            </a>
+            <a href="https://codeberg.org/Motschen" class="relative group">
+                <Icon name="codeberg-twotone" title="Codeberg" width="2rem" height="2rem" />
+                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mt-2 w-max px-2 py-1
+                           text-sm text-neutral-100 bg-neutral-600 rounded shadow-lg
+                           opacity-0 group-hover:opacity-100 transition-opacity">
+                    Codeberg
+                </div>
+            </a>
+        </div>
       </div>
-      <div>
-        <img class="hidden lg:block" src={src} alt="" decoding="async" data-tilt data-tilt-full-page-listening />
+      <div style="transform-style: preserve-3d" class="hidden relative lg:block" data-tilt data-tilt-full-page-listening>
+          <img src={logoImg} alt="" decoding="async" />
+          <div style="transform: translateZ(33px);" class="hidden absolute lg:block top-0">
+              <img class="" src={clippyImg} alt="" decoding="async"/>
+          </div>
       </div>
     </div>
   </div>
@@ -34,7 +79,7 @@ const { src = '/motschensummer-cutout.png' } = Astro.props
 
 <script>
   import VanillaTilt from 'vanilla-tilt'
-  
+
   function initTilt() {
     VanillaTilt.init(document.querySelectorAll('[data-tilt]'), {
       max: 25,
@@ -73,7 +118,7 @@ const { src = '/motschensummer-cutout.png' } = Astro.props
     }
     if (moddingText) setInterval(textLoop, 5000);
   }
-  
+
   initTilt();
   replaceModdingText();
 

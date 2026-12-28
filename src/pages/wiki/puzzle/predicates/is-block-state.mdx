@@ -1,0 +1,37 @@
+---
+layout: '@/layouts/MarkdownLayout.astro'
+title: Is Blockstate – Puzzle Predicates Wiki
+---
+import ChapterButtons from '@/components/ChapterButtons.astro'
+
+# Puzzle Wiki
+## Predicates: Is Blockstate
+### Summary
+Tests if the block has certain block state properties
+
+***
+### Object info
+
+- Identifier: `state`
+
+- Arguments:
+    - state: `String`
+
+***
+
+### Example usage:
+```json
+"state": "minecraft:oak_slab[type=top]"
+```
+*Tests if the block is a top oak slab.*
+
+
+```json
+"state": "#minecraft:slabs[type=top]"
+```
+*Tests if the block is in the slabs tag, and is on the top half.*
+
+<ChapterButtons
+    previous={{ name: 'Predicates: In Biome', url: '/wiki/puzzle/predicates/in-biome' }}
+    next={{ name: 'Predicates: Is Context', url: '/wiki/puzzle/predicates/is-context' }}
+/>

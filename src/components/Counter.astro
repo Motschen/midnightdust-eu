@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components'
 const { icon = 'mdi:rocket', count, title, sub } = Astro.props
 ---
 
-<div class="counter text-center">
+<div class="counter text-center bg-radial-[at_50%_150%] from-(--neutral-400) to-(--neutral-100) dark:from-(--dark-300) dark:to-(--dark-100) to-75% border-1 border-(--dark-300) py-10 rounded-2xl">
   <Icon name={icon} />
   <p class="text-6xl font-bold">{count}</p>
   <p class="text-4xl font-semibold">{title}</p>

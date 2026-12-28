@@ -1,0 +1,79 @@
+---
+layout: '@/layouts/MarkdownLayout.astro'
+title: Adjacent Block – Puzzle Predicates Wiki
+---
+import { Image } from 'astro:assets';
+import ChapterButtons from '@/components/ChapterButtons.astro'
+import previewImage from '@/assets/img/wiki/puzzle/adjacent-block.png';
+
+# Puzzle Wiki
+## Predicates: Adjacent Block
+### Summary
+Tests if a block X,Y,Z amount of blocks away from this block, matches a given block. Optionally, you can include states, tags, and a few extra properties.
+
+<center><Image class="rounded-lg" width="700" alt="" src={previewImage}/></center>
+<p class="text-center italic">Snowy overlays on stone blocks really enhance the mountain atmosphere</p>
+
+***
+### Object info
+
+- Identifier: `adjacent_block`
+
+- Arguments:
+    - state: `String` *(Optional)*
+    - is_solid: `boolean` *(Optional)*
+    - is_transparent: `boolean` *(Optional)*
+    - is_full_block: `boolean` *(Optional)*
+    - offset: `Vector3`<br/>
+      The relative position of the block to test for
+***
+
+### Example usage:
+```json
+"adjacent_block": {
+  "state": "minecraft:dirt",
+  "offset": { "x": 0, "y": -1, "z": 0 }
+}
+```
+*Tests if the block below is dirt.*
+
+
+```json
+"adjacent_block": {
+  "is_transparent": false,
+  "offset": { "x": 0, "y": -1, "z": 0 }
+}
+```
+*Tests if the block below is not transparent*
+
+```json
+{
+    "overrides": [
+        {
+            "when": {
+                "or": [
+                  {
+                    "adjacent_block": {
+                        "state": "minecraft:snow",
+                        "offset": { "x": 0, "y": 1, "z": 0 }
+                    }
+                  },
+                  {
+                    "adjacent_block": {
+                        "state": "minecraft:snow_block",
+                        "offset": { "x": 0, "y": 1, "z": 0 }
+                    }
+                  }
+                ]
+            },
+            "apply": "minecraft:snowy_stone"
+        }
+    ]
+}
+```
+*Applies the model if the block above is either a snow layer or a full snow block*
+
+<ChapterButtons
+  previous={{name: 'More Block Predicates', url: '/wiki/puzzle/predicates'}}
+  next={{name: 'Predicates: Coordinate Range', url: '/wiki/puzzle/predicates/coordinate-range'}}
+/>

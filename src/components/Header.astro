@@ -1,12 +1,20 @@
 ---
 import Navigation from '../components/Navigation.astro'
-import { SkipLinks } from 'accessible-astro-components'
+import { SkipLink } from 'accessible-astro-components'
 import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
+
+import puzzleIcon from '../assets/img/logos/puzzle.svg';
+import midnightcontrolsIcon from '../assets/img/logos/midnightcontrols.svg';
+import midnightlibIcon from '../assets/img/logos/midnightlib.svg';
+import picturesignIcon from '../assets/img/logos/picturesign.png';
+import betterleavesIcon from '../assets/img/logos/betterleaves.png';
+import thisrocksIcon from '../assets/img/logos/this_rocks.png';
 ---
 
 <div class="mb-24"></div>
 <header class="fixed w-full top-0 z-50 backdrop-blur-md">
-  <SkipLinks />
+  <SkipLink />
   <Navigation>
     <li class="menu-item">
       <a href="/">Home</a>
@@ -18,13 +26,13 @@ import { Icon } from 'astro-icon/components'
       <button aria-haspopup="true" aria-expanded="false">Mods</button>
       <ul class="dropdown-menu">
         <li class="submenu-item">
-          <a href="/midnightlib/">MidnightLib</a>
+          <a href="/midnightlib/"><Image src={midnightlibIcon} alt="MidnightLib Logo" height={24} class="mr-2 rounded"/>MidnightLib</a>
         </li>
         <li class="submenu-item">
-          <a href="/midnightcontrols/">MidnightControls</a>
+          <a href="/midnightcontrols/"><Image src={midnightcontrolsIcon} alt="MidnightControls Logo" height={24} class="mr-2 rounded"/>MidnightControls</a>
         </li>
         <li class="submenu-item">
-          <a href="/thisrocks/">This Rocks!</a>
+          <a href="/thisrocks/"><Image src={thisrocksIcon} alt="ThisRocks! Logo" height={24} class="mr-2 rounded"/>This Rocks!</a>
         </li>
       </ul>
     </li>
@@ -32,30 +40,62 @@ import { Icon } from 'astro-icon/components'
       <button aria-haspopup="true" aria-expanded="false">Wiki</button>
       <ul class="dropdown-menu">
         <li class="submenu-item">
-          <a href="/wiki/betterleaves/">Better Leaves</a>
+          <a href="/wiki/betterleaves/"><Image src={betterleavesIcon} alt="Better Leaves Logo" height={24} class="mr-2 rounded"/>Better Leaves</a>
         </li>
         <li class="submenu-item">
-          <a href="/wiki/midnightlib/">MidnightLib</a>
+          <a href="/wiki/midnightlib/"><Image src={midnightlibIcon} alt="MidnightLib Logo" height={24} class="mr-2 rounded"/>MidnightLib</a>
         </li>
         <li class="submenu-item">
-          <a href="/wiki/midnightcontrols/">MidnightControls</a>
+          <a href="/wiki/midnightcontrols/"><Image src={midnightcontrolsIcon} alt="MidnightControls Logo" height={24} class="mr-2 rounded"/>MidnightControls</a>
         </li>
         <li class="submenu-item">
-          <a href="/wiki/picturesign/">PictureSign</a>
+          <a href="/wiki/picturesign/"><Image src={picturesignIcon} alt="PictureSign Logo" height={24} class="mr-2 rounded"/>PictureSign</a>
         </li>
-        <li class="submenu-item">
-          <a href="/wiki/puzzle/">Puzzle</a>
+        <li class="submenu-item rounded" style="background-color: color-mix(in srgb, var(--background), #00000000 50%)">
+            <a href="/wiki/puzzle/"><Image src={puzzleIcon} alt="Puzzle Logo" height={24} class="mr-2 rounded"/>Puzzle</a>
+
+            <ul class="block">
+                <li class="ml-4 list-inside list-disc">
+                    <a href="/wiki/puzzle/splashscreen">Custom Splashscreen</a>
+                </li>
+                <li class="ml-4 list-inside list-disc">
+                    <a href="/wiki/puzzle/predicates">Block Predicates</a>
+                    <ul class="block">
+                        <li class="ml-4">
+                            <a href="/wiki/puzzle/predicates/adjacent-block">Adjacent Block</a>
+                        </li>
+                        <li class="ml-4">
+                            <a href="/wiki/puzzle/predicates/coordinate-range">Coordinate Range</a>
+                        </li>
+                        <li class="ml-4">
+                            <a href="/wiki/puzzle/predicates/in-biome">In Biome</a>
+                        </li>
+                        <li class="ml-4">
+                            <a href="/wiki/puzzle/predicates/in-dimension">In Dimension</a>
+                        </li>
+                        <li class="ml-4">
+                            <a href="/wiki/puzzle/predicates/is-block-state">Is Blockstate</a>
+                        </li>
+                        <li class="ml-4">
+                            <a href="/wiki/puzzle/predicates/is-context">Is Context</a>
+                        </li>
+                        <li class="ml-4">
+                            <a href="/wiki/puzzle/predicates/light-range">Light Range</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
         </li>
       </ul>
     </li>
     <li class="menu-item type-icon">
       <a href="http://discord.midnightdust.eu/" title="Join my Discord server">
-        <Icon name="simple-icons:discord" />
+        <Icon name="line-md:discord-twotone" />
       </a>
     </li>
     <li class="menu-item type-icon">
       <a href="https://github.com/Motschen" title="View my GitHub profile">
-        <Icon name="simple-icons:github" />
+        <Icon name="line-md:github-twotone-loop" />
       </a>
     </li>
   </Navigation>
@@ -69,7 +109,7 @@ import { Icon } from 'astro-icon/components'
     transition: background-color 0.25s ease-in-out;
 
     .type-icon a {
-      display: block;
+      display: flex;
 
       [data-icon] {
         height: auto;
@@ -83,12 +123,16 @@ import { Icon } from 'astro-icon/components'
 
       &:hover {
         [data-icon] path {
-          fill: var(--action-color-state);
+          fill: var(--font-color);
         }
       }
     }
   }
   header:is(.darkmode *) {
     background-color: rgba(24, 24, 37, 0.75);
+  }
+  .submenu-item > a {
+      display: flex;
+      image-rendering: pixelated;
   }
 </style>

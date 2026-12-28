@@ -1,0 +1,136 @@
+---
+layout: '@/layouts/MarkdownLayout.astro'
+title: Puzzle Predicates Wiki
+---
+
+import ColorPicker from '@/components/ColorPicker.astro'
+import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets';
+import { Notification } from 'accessible-astro-components'
+import ChapterButtons from '@/components/ChapterButtons.astro'
+import CustomTabs from "@/components/CustomTabs.astro"
+import previewImage from '@/assets/img/wiki/puzzle/snowy-leaves.png';
+
+# Puzzle Wiki
+## More Block Predicates *(Preview)*
+Do you wish to spice up the look of blocks dependent on the context they're displayed with?<br/>
+Do blockstates not cover your use case?<br/>
+Puzzle has incorporated all features from the awesome More Block Predicates mod by omoflop, with explicit permission of course :)<br/>
+We also plan on adding many features that were not already present in the original mod.<br/>
+This allows you to granularily define custom models to be used under specific conditions.
+
+<center><Image class="rounded-lg" width="700" alt="" src={previewImage}/></center>
+<p class="text-center italic">Better Leaves renders snowy leaves when snow is one block above – thanks to Puzzle Predicates</p>
+
+### Setup
+
+ - In order to start using this mod, you must create a new folder within
+   your target block's namespace, called `mbp`.
+	 -   In simpler terms, if you're modifying a block from vanilla, you'd place the folder in: `assets/minecraft/mbp`.
+
+
+### Block Model Overrides
+* In your pack's `mbp` folder, you can place block model overrides.
+*  To create an override for a block, place `block_name.json` in the `mbp` folder.
+	* For example, overriding a grass block would have a file named `grass_block.json`, placed in `assets/minecraft/mbp`.
+* The contents of every block override file look like this:
+
+```json5
+{
+    "overrides": [
+        /* stuff here */
+    ]
+}
+```
+* The `overrides` array is what drives the model overrides, and each entry is a condition, with a result if it's true.
+    * For example: This file replaces `minecraft:stone` with the model `minecraft:deepslate` when it's placed between y: 77 and y: 79.
+```json
+{
+    "overrides": [
+        {
+            "when": {
+                "coordinate_range": { "axis": "y", "min": 77, "max": 79 }
+            },
+            "apply": "minecraft:deepslate"
+        }
+    ]
+}
+```
+
+* Additionally, the `apply` entry can be an array. If so, it will pick a random identifier out of the list to use as it's model, similar to blockstate's random models.
+	* The entries of the `apply` array can be strings, such as `minecraft:stone`, or objects, such as `{"model":"minecraft:stone"}`.
+	* When used as objects, you may also specify a <b>weight</b>. This value determines how likely it is for the specific model to be picked at random.
+
+* For example, 1 out of 5 blocks on average will pick the model `my_resource_pack:custom_stone`, and the rest of the time it will pick the second option.
+```json
+{
+    "overrides": [
+        {
+            "when": {
+                "coordinate_range": { "axis": "y", "min": -4, "max": 4 }
+            },
+            "apply": [
+                "my_resource_pack:custom_stone",
+                {"model":"my_resource_pack:custom_stone2","weight":4}
+            ]
+        }
+    ]
+}
+```
+
+### Logic Operators
+#### Summary
+Allows you to do AND, OR, and NOT operations on conditions, for even more customization.
+
+#### Example usages:
+<CustomTabs tabs={[
+{
+    name: `NOT`,
+    id: 'not',
+    icon: 'mdi:exclamation-thick',
+    active: true
+},
+{
+    name: `AND`,
+    id: 'and',
+    icon: 'mdi:ampersand'
+},
+{
+    name: `OR`,
+    id: 'or',
+    icon: 'mdi:math-norm'
+}
+]}>
+    <div data-tab-condition="not" data-active="true">
+    **Inverts the given condition(s)**<br/><br/>
+
+```json5
+"not": [
+    /* override conditions go here */
+]
+```
+    </div>
+    <div data-tab-condition="and" class="hidden">
+    **Only true if all given conditions are true**<br/><br/>
+
+```json5
+"and": [
+    /* override conditions go here */
+]
+```
+    </div>
+    <div data-tab-condition="or" class="hidden">
+    **True if one or more of the given conditions are true**<br/><br/>
+
+```json5
+"or": [
+    /* override conditions go here */
+]
+```
+    </div>
+</CustomTabs>
+
+<ChapterButtons
+  previous={{name: 'Customizing the Splashcreen', url: '/wiki/puzzle/splashscreen'}}
+  next={{name: 'Predicates: Adjacent Block', url: '/wiki/puzzle/predicates/adjacent-block'}}
+/>

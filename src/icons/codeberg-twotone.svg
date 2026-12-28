@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="24"
+   height="24"
+   viewBox="0 0 24 24"
+   version="1.1"
+   id="svg7"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:c2pa="http://c2pa.org/manifest">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="15.252376"
+     inkscape:cx="0.65563556"
+     inkscape:cy="9.5722792"
+     inkscape:window-width="1580"
+     inkscape:window-height="948"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g7" />
+  <defs
+     id="defs1">
+    <clipPath
+       id="badge">
+      <circle
+         cx="12"
+         cy="12"
+         r="11.3"
+         id="circle1" />
+    </clipPath>
+  </defs>
+  <!-- Twotone fill -->
+  <path
+     fill="currentColor"
+     fill-opacity="0.3"
+     clip-path="url(#badge)"
+     d="M 2.57,18.22 12,6.2 21.43,18.22 c 8.778285,-25.6383416 -26.1512532,-21.9034713 -18.86,0 z"
+     id="path1"
+     sodipodi:nodetypes="cccc"
+     transform="matrix(0.89766361,0,0,0.89766361,1.210876,3.1360556)">
+    <animate
+       fill="freeze"
+       attributeName="fill-opacity"
+       begin="0s"
+       dur="0.5s"
+       values="0;.3" />
+  </path>
+  <g
+     fill="none"
+     stroke="currentColor"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     stroke-width="2"
+     id="g7"
+     transform="matrix(0.89766361,0,0,0.89766361,1.210876,3.1360556)">
+    <path
+       stroke-dasharray="49"
+       stroke-dashoffset="0"
+       d="m 2.57,18.22 a 11.3,11.3 0 1 1 18.86,0"
+       id="path2">
+      <animate
+         fill="freeze"
+         attributeName="stroke-dashoffset"
+         dur="0.4s"
+         values="49;0" />
+    </path>
+    <path
+       stroke-dasharray="16"
+       stroke-dashoffset="0"
+       d="M 2.6916427,18.3317 12.092075,6.2"
+       id="path3"
+       sodipodi:nodetypes="cc">
+      <animate
+         fill="freeze"
+         attributeName="stroke-opacity"
+         begin="0s"
+         dur="0.25s"
+         values="0;1" />
+    </path>
+    <path
+       stroke-dasharray="16"
+       stroke-dashoffset="0"
+       d="m 12.15,6.2 9.050917,11.916665"
+       id="path4"
+       sodipodi:nodetypes="cc">
+      <animate
+         fill="freeze"
+         attributeName="stroke-opacity"
+         begin="0s"
+         dur="0.25s"
+         values="0;1" />
+    </path>
+    <!-- horizontal lines on the right face -->
+    <path
+       stroke-dasharray="4"
+       stroke-dashoffset="0"
+       d="m 14.4,10.2 h -2.5 m 3.8,1.9 h -3.1"
+       id="path5"
+       sodipodi:nodetypes="cccc"
+       style="stroke-width:1.5;stroke-dasharray:3;stroke-dashoffset:0">
+      <animate
+         fill="freeze"
+         attributeName="stroke-opacity"
+         begin="0s"
+         dur="0.75s"
+         values="0;1" />
+    </path>
+    <path
+       stroke-dasharray="5"
+       stroke-dashoffset="0"
+       d="m 17.185453,14.175768 h -2.049055 -1.498495 l -1.752225,0.1"
+       id="path6"
+       style="stroke-width:1.5;stroke-dasharray:3.75;stroke-dashoffset:0"
+       sodipodi:nodetypes="cccc">
+      <animate
+         fill="freeze"
+         attributeName="stroke-opacity"
+         begin="0s"
+         dur="0.66s"
+         values="0;1" />
+    </path>
+    <path
+       stroke-dasharray="7"
+       stroke-dashoffset="0"
+       d="m 20.077166,16.330611 h -2.01268 -0.926225 -3.461095 m 7.285678,2.097703 h -2.01268 -0.926225 -3.461095"
+       id="path7"
+       style="stroke-width:1.6;stroke-dasharray:5.6;stroke-dashoffset:0"
+       sodipodi:nodetypes="cccccccc">
+      <animate
+         fill="freeze"
+         attributeName="stroke-opacity"
+         begin="0s"
+         dur="0.5s"
+         values="0;1" />
+    </path>
+  </g>
+</svg>

@@ -10,8 +10,8 @@
   text-align: center;
   color: var(--neutral-900);
   background-color: var(--primary-100);
-  border: 3px solid var(--primary-100);
-  border-radius: 3px;
+  border: 3px solid var(--primary-200);
+  border-radius: 1rem;
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 
   &:hover,
@@ -19,6 +19,7 @@
     text-decoration: underline;
     background-color: var(--primary-200);
     border-color: var(--primary-200);
+    box-shadow: var(--primary-200) 1px 1px 15px;
   }
 
   &:visited {
@@ -27,12 +28,13 @@
 
   &.color-secondary {
     background-color: var(--secondary-100);
-    border-color: (var(--secondary-100));
+    border-color: (var(--secondary-200));
 
     &:hover,
     &:focus {
-      background-color: var(--secondary-400);
-      border-color: var(--secondary-400);
+      background-color: var(--secondary-300);
+      border-color: var(--secondary-300);
+      box-shadow: var(--secondary-300) 0px 0px 15px;
     }
   }
 

@@ -5,14 +5,15 @@ import FancyDarkMode from './FancyDarkMode.astro'
 
 ---
 <script>
-  
+
 </script>
 
-<div id="main-navigation" class="is-desktop py-8">
+<div id="main-navigation" class="is-desktop py-6">
   <div class="container">
-    <a href="/" class="flex items-center gap-2 !no-underline">
-      <Icon name="ion:sparkles-outline" width="24" height="24" />
+    <a href="/" class="flex items-center gap-2 no-underline!">
+      <Icon name="midnightdust" width="24" height="24" />
       <span class="font-bold midnightdust-text">MidnightDust</span>
+      <span>– mods crafted by Motschen</span>
     </a>
     <div class="wrapper">
       <nav class="desktop-menu" aria-label="Main navigation desktop">
@@ -65,9 +66,9 @@ import FancyDarkMode from './FancyDarkMode.astro'
 
     const checkMenuSize = () => {
       const mainNavWidth = mainNav.getBoundingClientRect().width
-      const desktopMenuWidth = document.querySelector('.desktop-menu').getBoundingClientRect().width
+      const desktopMenuWidth = document.querySelector('.desktop-menu')?.getBoundingClientRect().width
       const logoWidthBuffer = 300
-      const totalMenuWidth = Math.round(desktopMenuWidth) + logoWidthBuffer
+      const totalMenuWidth = Math.round(desktopMenuWidth ?? 100) + logoWidthBuffer
 
       if (totalMenuWidth >= mainNavWidth) {
         mainNav.classList.remove('is-desktop')
@@ -298,9 +299,9 @@ import FancyDarkMode from './FancyDarkMode.astro'
         .has-dropdown > button:hover,
         .has-dropdown > button:focus {
           text-decoration: underline;
-          text-decoration-thickness: 2px;
-          text-decoration-style: solid;
-          text-underline-offset: 7px;
+          text-decoration-thickness: 1.6px;
+          text-decoration-style: wavy;
+          text-underline-offset: 5px;
         }
 
         .is-active {
@@ -342,10 +343,10 @@ import FancyDarkMode from './FancyDarkMode.astro'
         color: var(--action-color);
 
         &:hover {
-          color: var(--action-color-state);
+          color: var(--font-color);
 
           &::after {
-            border-color: var(--action-color-state);
+            border-color: var(--font-color);
           }
         }
 
@@ -374,7 +375,7 @@ import FancyDarkMode from './FancyDarkMode.astro'
         }
       }
 
-      ul {
+      ul.dropdown-menu {
         display: none;
         position: absolute;
         z-index: 100;
@@ -384,9 +385,11 @@ import FancyDarkMode from './FancyDarkMode.astro'
         bottom: auto;
         left: 0;
         padding: 1rem;
-        background-color: var(--neutral-background);
+        background-color: color-mix(in srgb, var(--neutral-background) 90%, #00000000 10%);
         border: 2px solid black;
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(8px);
+        border-radius: 1rem;
       }
     }
   }
@@ -398,15 +401,17 @@ import FancyDarkMode from './FancyDarkMode.astro'
     svg {
       width: 30px;
       margin-top: 4px;
+      transition: color .1s linear;
     }
 
     svg path {
-      fill: var(--action-color);
+      fill: currentColor;
     }
 
     &:hover {
-      svg path {
-        fill: var(--action-color-state);
+      svg {
+        color: var(--font-color);
+        filter: drop-shadow(currentcolor 0px 0px 10px);
       }
     }
 

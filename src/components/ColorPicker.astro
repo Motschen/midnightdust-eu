@@ -15,6 +15,7 @@ import { Icon } from 'astro-icon/components'
             type="color"
             id="color-select"
             class="h-16 w-48 hover:cursor-pointer rounded-xl border-neutral-900 dark:border-neutral-100 border-4"
+            style="inline-size: revert !important"
           />
         </fieldset>
         <button
@@ -23,6 +24,7 @@ import { Icon } from 'astro-icon/components'
           <Icon id="copy-icon" name="ion:copy-outline" />
           <Icon id="success-icon" name="ion:checkmark-outline" class="hidden" />
           <p id="color-label">{includeHashtag ? '#' : ''}000000</p>
+        </button>
       </div>
     </div>
   </section>
@@ -73,10 +75,10 @@ import { Icon } from 'astro-icon/components'
     }
   }
 
-  
+
   // Tell the browser to use our ColorPicker class for <color-picker> elements.
   customElements.define('color-picker', ColorPicker);
 
-  
+
 
 </script>

@@ -1,0 +1,38 @@
+---
+layout: '@/layouts/MarkdownLayout.astro'
+title: Coordinate Range – Puzzle Predicates Wiki
+---
+import ChapterButtons from '@/components/ChapterButtons.astro'
+
+# Puzzle Wiki
+## Predicates: Coordinate Range
+### Summary
+Tests if the block is placed between a range of coordinates, on a specific axis.
+
+***
+### Object info
+
+- Identifier: `coordinate_range`
+
+- Arguments:
+    - axis: `String`
+        - Valid entries: <span class="bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-blue-500 font-mono">"x"</span>, <span class="bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-blue-500 font-mono">"y"</span>, or <span class="bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-blue-500 font-mono">"z"</span>
+    - min: `int`
+    - max: `int`
+
+***
+
+### Example usage:
+```json
+"coordinate_range": {
+  "axis": "y",
+  "min": 77,
+  "max": 79
+}
+```
+*Tests if the block is placed between y:77 and y:79*
+
+<ChapterButtons
+    previous={{ name: 'Predicates: Adjacent Block', url: '/wiki/puzzle/predicates/adjacent-block' }}
+    next={{ name: 'Predicates: In Biome', url: '/wiki/puzzle/predicates/in-biome' }}
+/>

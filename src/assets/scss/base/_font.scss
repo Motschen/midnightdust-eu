@@ -63,9 +63,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
 
-  a:not(.button) {
+  a:not(.button), .has-dropdown > button {
     color: var(--action-color);
     text-decoration: underline;
+    transition: color .1s linear;
 
     &:visited {
       color: var(--action-color);
@@ -73,8 +74,12 @@ body {
 
     &:hover,
     &:focus {
-      color: var(--action-color-state);
+      color: var(--font-color);
       text-decoration: none;
+      text-shadow: currentcolor 0px 0px 10px;
+      svg {
+          filter: drop-shadow(currentcolor 0px 0px 10px);
+      }
     }
   }
 

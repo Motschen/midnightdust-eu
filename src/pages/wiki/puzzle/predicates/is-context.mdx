@@ -1,0 +1,56 @@
+---
+layout: '@/layouts/MarkdownLayout.astro'
+title: Is Context – Puzzle Predicates Wiki
+---
+import { Image } from 'astro:assets';
+import ChapterButtons from '@/components/ChapterButtons.astro'
+import previewImage from '@/assets/img/wiki/puzzle/is-context.png';
+
+# Puzzle Wiki
+## Predicates: Is Context
+### Summary
+Test for the context in which the block is rendered
+
+<center><Image class="rounded-lg" width="700" alt="" src={previewImage}/></center>
+<p class="text-center italic">These falling blocks look a bit concerning</p>
+
+***
+### Object info
+
+- Identifier: `is_context`
+
+- Arguments:
+    - string
+        - `mbp:chunk_mesh`<br/>Part of a chunk
+        - `mbp:dust_particle`<br/>Particles when destroying the block or walking on it
+        - `mbp:entity`<br/>As an entity (item frame, shelf, block display)
+        - `mbp:falling_block`<br/>Falling block (i.e. falling sand/gravel/concrete)
+        - `mbp:marker_particle`<br/>Marker particles (barrier block)
+        - `mbp:misc`<br/>Other cases in which the block is being moved
+        - `mbp:pushed_by_piston`<br/>Currently being pushed by a piston
+***
+
+### Example usage:
+```json
+"is_context": "mbp:chunk_mesh"
+```
+*Test if the block is being rendered as part of the world.*
+
+```json
+{
+    "overrides": [
+        {
+            "when": {
+                "is_context": "mbp:falling_block"
+            },
+            "apply": "minecraft:cursed_sand"
+        }
+    ]
+}
+```
+*Applies the model if the block is currently falling*
+
+<ChapterButtons
+    previous={{ name: 'Predicates: Is Blockstate', url: '/wiki/puzzle/predicates/is-block-state' }}
+    next={{ name: 'Predicates: Light Range', url: '/wiki/puzzle/predicates/light-range' }}
+/>

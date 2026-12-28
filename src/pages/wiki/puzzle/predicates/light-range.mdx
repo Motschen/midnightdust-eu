@@ -1,0 +1,72 @@
+---
+layout: '@/layouts/MarkdownLayout.astro'
+title: Light Range – Puzzle Predicates Wiki
+---
+import { Image } from 'astro:assets';
+import ChapterButtons from '@/components/ChapterButtons.astro'
+import previewImage from '@/assets/img/wiki/puzzle/light-range.png';
+
+# Puzzle Wiki
+## Predicates: Light Range
+### Summary
+Tests if the light surrounding the block is between certain light levels
+
+<center><Image class="rounded-lg" width="700" alt="A brown mushroom that appears with a green glow at low light levels" src={previewImage}/></center>
+<p class="text-center italic">I wouldn't wanna taste that mushroom...</p>
+
+***
+### Object info
+
+- Identifier: `light_range`
+
+- Arguments:
+    - min: `int`
+    - max: `int`
+
+***
+
+### Example usage:
+```json
+"light_range": {
+    "min": 0,
+    "max": 7
+}
+```
+*Tests if the block is between light levels 0 and 7*
+
+```json
+{
+    "overrides": [
+        {
+            "when": {
+                "and": [
+                    {
+                      "light_range": {
+                          "min": 0,
+                          "max": 1
+                      }
+                    },
+                    {
+                      "coordinate_range": {
+                        "axis": "y",
+                        "max": 69
+                      }
+                    },
+                    {
+                      "adjacent_block": {
+                          "tag": "minecraft:base_stone_overworld",
+                          "offset": { "x": 0, "y": -1, "z": 0 }
+                      }
+                    }
+                ]
+            },
+            "apply": "minecraft:magic_mushroom"
+        }
+    ]
+}
+```
+*Applies the model if the block is below y-level 70, light level 2 and placed on top of stone*
+
+<ChapterButtons
+    previous={{ name: 'Predicates: Is Context', url: '/wiki/puzzle/predicates/is-context' }}
+/>

@@ -1,0 +1,52 @@
+---
+layout: '@/layouts/MarkdownLayout.astro'
+title: In Biome – Puzzle Predicates Wiki
+---
+import { Image } from 'astro:assets';
+import ChapterButtons from '@/components/ChapterButtons.astro'
+import previewImage from '@/assets/img/wiki/puzzle/in-biome.png';
+
+# Puzzle Wiki
+## Predicates: In Biome
+### Summary
+
+Tests if a block is placed in a specific biome.
+
+<center><Image class="rounded-lg" width="700" alt="" src={previewImage}/></center>
+<p class="text-center italic">Magma blocks that fit the soul sand valley biome</p>
+
+***
+### Object info
+
+Identifier: `biome`
+
+- Arguments:
+    - identifier: `String`
+
+***
+
+### Example usage:
+
+```json
+"biome": "minecraft:plains"
+```
+*Tests if the block is placed in a plains biome.*
+
+```json
+{
+    "overrides": [
+        {
+            "when": {
+                "biome": "minecraft:soul_sand_valley"
+            },
+            "apply": "minecraft:soul_magma_block"
+        }
+    ]
+}
+```
+*Applies the model if the block is placed in a soul sand valley biome*
+
+<ChapterButtons
+    previous={{ name: 'Predicates: Coordinate Range', url: '/wiki/puzzle/predicates/coordinate-range' }}
+    next={{ name: 'Predicates: In Dimension', url: '/wiki/puzzle/predicates/in-dimension' }}
+/>

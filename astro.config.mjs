@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 
 import alpinejs from "@astrojs/alpinejs";
@@ -21,10 +21,8 @@ export default defineConfig({
       }]]}
     ),
     icon(),
-    tailwind({
-      applyBaseStyles: false
-    }
-  ), alpinejs()],
+    alpinejs()
+  ],
   vite: {
     css: {
         preprocessorOptions: {
@@ -32,6 +30,9 @@ export default defineConfig({
                 api: 'modern-compiler'
             }
         }
-    }
+    },
+    plugins: [
+      tailwindcss({ applyBaseStyles: false })
+    ],
   }
 });

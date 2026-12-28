@@ -1,0 +1,33 @@
+---
+layout: '@/layouts/MarkdownLayout.astro'
+title: Puzzle Wiki
+---
+
+import ColorPicker from '@/components/ColorPicker.astro'
+import { Icon } from 'astro-icon/components'
+import { Notification } from 'accessible-astro-components'
+import ChapterButtons from '@/components/ChapterButtons.astro'
+
+# Puzzle Wiki
+
+Welcome to the Puzzle wiki.
+This documentation will guide you on using our resourcepack-features.
+
+<Notification type="warning">
+  <Icon name="ion:information-circle-outline" />
+  <p>
+      Currently, only the <strong>Customizable Splashscreen</strong> feature is part of the publicly released versions.<br/>
+      The predicate features are still Work-in-Progress. Send me a message if you'd like to try them in form of a closed beta.
+  </p>
+</Notification>
+
+## Customizable Splashscreen
+<center><img alt="The Puzzle logo in front of an image of a sunset" src="/puzzle/custom-background.webp" width="650"></img></center>
+<center><a class="button color-secondary" href="/wiki/puzzle/splashscreen">Jump to the guide</a></center>
+
+## More Block Predicates
+Coming soon!
+
+<ChapterButtons
+  next={{name: 'Customizing the Splashcreen', url: '/wiki/puzzle/splashscreen'}}
+/>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1024.0px"
+   height="1024.0px"
+   viewBox="0 0 1024.0 1024.0"
+   version="1.1"
+   id="SVGRoot"
+   sodipodi:docname="puzzle.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   inkscape:export-filename="puzzle.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview14"
+     pagecolor="#ffffff"
+     bordercolor="#999999"
+     borderopacity="1"
+     inkscape:pageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="px"
+     showgrid="true"
+     inkscape:zoom="0.38599831"
+     inkscape:cx="246.11507"
+     inkscape:cy="327.72164"
+     inkscape:window-width="1728"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     inkscape:showpageshadow="2"
+     inkscape:deskcolor="#d1d1d1">
+    <inkscape:grid
+       type="xygrid"
+       id="grid20"
+       originx="0"
+       originy="0"
+       spacingy="1"
+       spacingx="1"
+       units="px" />
+  </sodipodi:namedview>
+  <defs
+     id="defs9">
+    <linearGradient
+       inkscape:collect="always"
+       id="linearGradient1363">
+      <stop
+         style="stop-color:#ff0000;stop-opacity:1"
+         offset="0"
+         id="stop1359" />
+      <stop
+         style="stop-color:#5e0000;stop-opacity:1"
+         offset="1"
+         id="stop1361" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1363"
+       id="linearGradient1815"
+       gradientUnits="userSpaceOnUse"
+       x1="0"
+       y1="0"
+       x2="1040"
+       y2="1040" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1363"
+       id="linearGradient6772"
+       x1="0"
+       y1="0"
+       x2="1040"
+       y2="1040"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.74659292,0,0,0.77201335,117.6337,124.68165)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1363"
+       id="linearGradient6774"
+       x1="0"
+       y1="0"
+       x2="1040"
+       y2="1040"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.74659292,0,0,0.77201335,117.6337,124.68165)" />
+  </defs>
+  <g
+     inkscape:label="Ebene 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:url(#linearGradient1815);fill-rule:evenodd;fill-opacity:1;opacity:1"
+       id="rect67"
+       width="1040"
+       height="1040"
+       x="0"
+       y="0" />
+    <rect
+       style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke-width:0.695931"
+       id="rect5823"
+       width="492.75131"
+       height="509.52881"
+       x="237.08855"
+       y="294.5246"
+       ry="28.307158"
+       rx="0" />
+    <rect
+       style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke-width:0.759196"
+       id="rect6496"
+       width="44.79557"
+       height="108.08187"
+       x="727.77179"
+       y="495.24808" />
+    <ellipse
+       style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke-width:0.625759"
+       id="path6520"
+       cx="799.86981"
+       cy="548.27545"
+       rx="67.211311"
+       ry="70.494713" />
+    <rect
+       style="fill:url(#linearGradient6774);fill-opacity:1;fill-rule:evenodd;stroke-width:0.759196"
+       id="rect6496-7"
+       width="44.79557"
+       height="108.08187"
+       x="237.08855"
+       y="493.70401" />
+    <ellipse
+       style="fill:url(#linearGradient6772);fill-opacity:1;fill-rule:evenodd;stroke-width:0.625759"
+       id="path6520-5"
+       cx="307.11856"
+       cy="546.73145"
+       rx="67.211311"
+       ry="70.494713" />
+    <ellipse
+       style="fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke-width:0.625759"
+       id="path6520-6"
+       cx="485.19867"
+       cy="219.93839"
+       rx="67.211311"
+       ry="70.494713" />
+    <rect
+       style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke-width:0.759196"
+       id="rect6624"
+       width="104.52301"
+       height="46.320801"
+       x="431.2027"
+       y="250.20378" />
+  </g>
+</svg>
